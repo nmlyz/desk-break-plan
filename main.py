@@ -29,6 +29,8 @@ ENTRY = (
 
 
 def main():
+    if not 1 <= len(ENTRY) <= 1000:
+        raise ValueError("entry must be 1 to 1000 characters, got %d" % len(ENTRY))
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
